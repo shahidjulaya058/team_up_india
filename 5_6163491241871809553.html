@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeamUp India – Find Your Co-Founder & Build Your Legacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Raleway:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold:        #C9A84C;
+    --gold-light:  #E8C97A;
+    --gold-pale:   #F5E6C0;
+    --gold-deep:   #9A7530;
+    --black:       #080808;
+    --black-2:     #0F0F0F;
+    --black-3:     #161616;
+    --black-4:     #1E1E1E;
+    --white:       #FFFFFF;
+    --off-white:   #F0EAD6;
+    --border:      rgba(201,168,76,0.18);
+    --border-bright: rgba(201,168,76,0.4);
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed; width: 12px; height: 12px;
+    background: var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: width 0.2s, height 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    position: fixed; width: 36px; height: 36px;
+    border: 1.5px solid var(--gold); border-radius: 50%;
+    pointer-events: none; z-index: 9998;
+    transform: translate(-50%,-50%);
+    opacity: 0.6;
+  }
+
+  /* GRAIN */
+  body::after {
+    content:''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9990; opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:500;
+    padding: 22px 6%;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(8,8,8,0.88); backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400; font-size: 2rem;
+    text-decoration: none; color: var(--white); letter-spacing: 1px;
+  }
+  .logo-mark {
+    width: 38px; height: 38px; border: 1.5px solid var(--gold); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; color: var(--gold);
+    background: linear-gradient(135deg, rgba(201,168,76,0.12), transparent);
+    position: relative; overflow: hidden;
+  }
+  .logo-mark::before {
+    content:''; position: absolute; inset: -50%;
+    background: conic-gradient(from 0deg, transparent 60%, rgba(201,168,76,0.4) 80%, transparent 100%);
+    animation: spin 4s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .logo span { color: var(--gold); }
+
+  .nav-links { display: flex; align-items: center; gap: 10px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.6); text-decoration: none;
+    font-size: 0.88rem; font-weight: 400; letter-spacing: 0.3px;
+    padding: 6px 14px; border-radius: 6px; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .btn-nav {
+    background: transparent !important; color: var(--gold) !important;
+    border: 1px solid var(--border-bright) !important;
+    padding: 9px 24px !important; border-radius: 4px !important;
+    font-weight: 500 !important; font-size: 0.88rem !important;
+    letter-spacing: 0.5px; transition: all 0.25s !important;
+  }
+  .btn-nav:hover { background: var(--gold) !important; color: var(--black) !important; border-color: var(--gold) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 140px 6% 100px;
+    position: relative; overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute; width: 900px; height: 500px;
+    background: radial-gradient(ellipse, rgba(201,168,76,0.1) 0%, transparent 70%);
+    top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 80px 80px; pointer-events: none;
+  }
+  .ornament {
+    position: absolute; width: 80px; height: 80px;
+    border-color: rgba(201,168,76,0.3); border-style: solid; pointer-events: none;
+  }
+  .orn-tl { top: 80px; left: 5%; border-width: 1px 0 0 1px; }
+  .orn-tr { top: 80px; right: 5%; border-width: 1px 1px 0 0; }
+  .orn-bl { bottom: 40px; left: 5%; border-width: 0 0 1px 1px; }
+  .orn-br { bottom: 40px; right: 5%; border-width: 0 1px 1px 0; }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    border: 1px solid var(--border-bright); padding: 7px 20px; border-radius: 2px;
+    font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600; margin-bottom: 36px;
+    position: relative; z-index: 1; animation: fadeUp 0.7s ease both;
+    background: rgba(201,168,76,0.06);
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after { content: '◆'; font-size: 8px; color: var(--gold-deep); }
+
+  .hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(4rem, 9vw, 9rem); font-weight: 400;
+    line-height: 1.1; letter-spacing: 2px; margin-bottom: 30px;
+    position: relative; z-index: 1; animation: fadeUp 0.7s ease 0.1s both;
+  }
+  .hero h1 strong {
+    
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-deep));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(0.95rem, 1.8vw, 1.15rem); color: rgba(255,255,255,0.5);
+    max-width: 520px; line-height: 1.75; margin: 0 auto 48px; font-weight: 300;
+    position: relative; z-index: 1; animation: fadeUp 0.7s ease 0.2s both;
+  }
+
+  .hero-cta {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+    position: relative; z-index: 1; animation: fadeUp 0.7s ease 0.3s both; margin-bottom: 64px;
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-deep));
+    color: var(--black); padding: 16px 44px; border-radius: 4px;
+    font-size: 0.92rem; font-weight: 700; text-decoration: none;
+    letter-spacing: 1px; text-transform: uppercase;
+    transition: transform 0.25s, box-shadow 0.25s;
+    box-shadow: 0 0 40px rgba(201,168,76,0.25), 0 4px 20px rgba(0,0,0,0.4);
+    position: relative; overflow: hidden;
+  }
+  .btn-gold::before {
+    content:''; position: absolute; top:0; left:-100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transform: skewX(-20deg); transition: left 0.5s ease;
+  }
+  .btn-gold:hover::before { left: 150%; }
+  .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 0 60px rgba(201,168,76,0.4), 0 8px 30px rgba(0,0,0,0.5); }
+
+  .btn-outline-gold {
+    background: transparent; color: var(--gold-light);
+    padding: 16px 44px; border-radius: 4px;
+    font-size: 0.92rem; font-weight: 500; text-decoration: none;
+    letter-spacing: 1px; text-transform: uppercase;
+    border: 1px solid var(--border-bright); transition: all 0.25s;
+  }
+  .btn-outline-gold:hover { background: rgba(201,168,76,0.08); color: var(--gold); transform: translateY(-3px); }
+
+  .social-proof {
+    display: flex; align-items: center; gap: 18px;
+    position: relative; z-index: 1; animation: fadeUp 0.7s ease 0.4s both;
+  }
+  .avatars { display: flex; }
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--black);
+    margin-left: -10px; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--black);
+    font-family: 'Great Vibes', cursive;
+  }
+  .avatars .avatar:first-child { margin-left: 0; }
+  .av1 { background: linear-gradient(135deg,#C9A84C,#F5E6C0); }
+  .av2 { background: linear-gradient(135deg,#9A7530,#C9A84C); }
+  .av3 { background: linear-gradient(135deg,#E8C97A,#9A7530); }
+  .av4 { background: linear-gradient(135deg,#C9A84C,#E8C97A); }
+  .av5 { background: linear-gradient(135deg,#F5E6C0,#C9A84C); }
+
+  .proof-text { font-size: 0.88rem; color: rgba(255,255,255,0.45); line-height: 1.5; }
+  .proof-text strong { color: var(--gold-light); font-weight: 600; }
+
+  /* STATS */
+  .stats-strip {
+    padding: 50px 6%; display: flex; justify-content: center;
+    gap: 0; flex-wrap: wrap;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    background: var(--black-2);
+  }
+  .stat-item {
+    text-align: center; padding: 20px 48px;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Pinyon Script', cursive; font-size: 3.8rem; font-weight: 400;
+    color: var(--gold); line-height: 1; text-shadow: 0 0 30px rgba(201,168,76,0.35);
+  }
+  .stat-label { font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-top: 6px; }
+
+  /* SECTIONS */
+  .section { padding: 110px 6%; max-width: 1300px; margin: 0 auto; }
+
+  .section-eyebrow {
+    font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); font-weight: 600;
+    display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+  }
+  .section-eyebrow::before { content:''; width: 30px; height: 1px; background: var(--gold-deep); }
+
+  .section-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2.8rem, 5.5vw, 5rem); font-weight: 400;
+    line-height: 1.2; letter-spacing: 1px; margin-bottom: 16px;
+  }
+  .section-title strong {  color: var(--gold); }
+
+  .section-sub {
+    font-size: 1rem; color: rgba(255,255,255,0.4); max-width: 480px;
+    line-height: 1.8; margin-bottom: 70px; font-weight: 300;
+  }
+
+  /* FEATURES */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .feature-card {
+    background: var(--black-2); padding: 44px 36px;
+    transition: background 0.3s; position: relative; overflow: hidden;
+  }
+  .feature-card::after {
+    content:''; position: absolute; bottom:0; left:0;
+    width:0; height:2px;
+    background: linear-gradient(90deg, var(--gold-deep), var(--gold-light));
+    transition: width 0.4s ease;
+  }
+  .feature-card:hover::after { width: 100%; }
+  .feature-card:hover { background: rgba(201,168,76,0.04); }
+
+  .feature-icon {
+    width: 52px; height: 52px; border: 1px solid var(--border); border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 24px; background: rgba(201,168,76,0.06);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .feature-card:hover .feature-icon { border-color: var(--border-bright); background: rgba(201,168,76,0.1); }
+
+  .feature-card h3 {
+    font-family: 'Pinyon Script', cursive; font-size: 1.8rem; font-weight: 400;
+    margin-bottom: 10px; letter-spacing: 0.5px; color: var(--off-white);
+  }
+  .feature-card p { font-size: 0.88rem; color: rgba(255,255,255,0.4); line-height: 1.75; font-weight: 300; }
+
+  /* HOW IT WORKS */
+  .how-section {
+    background: var(--black-2); border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border); padding: 110px 6%;
+  }
+  .how-inner { max-width: 1300px; margin: 0 auto; }
+
+  .tabs {
+    display: flex; gap: 0; border: 1px solid var(--border);
+    width: fit-content; border-radius: 4px; overflow: hidden;
+    margin-bottom: 60px;
+  }
+  .tab-btn {
+    padding: 13px 32px; background: transparent;
+    color: rgba(255,255,255,0.45); border: none; border-right: 1px solid var(--border);
+    font-family: 'Raleway', sans-serif; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.5px; cursor: pointer; transition: all 0.25s;
+  }
+  .tab-btn:last-child { border-right: none; }
+  .tab-btn.active { background: var(--gold); color: var(--black); font-weight: 700; }
+
+  .steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+
+  .step-card {
+    border: 1px solid var(--border); padding: 40px 32px;
+    position: relative; background: var(--black-3); transition: border-color 0.3s;
+  }
+  .step-card:hover { border-color: var(--border-bright); }
+
+  .step-num {
+    font-family: 'Great Vibes', cursive; font-size: 5rem; font-weight: 700;
+    color: rgba(201,168,76,0.1); line-height: 1; position: absolute; top: 20px; right: 24px;
+  }
+  .step-indicator {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold-deep); font-weight: 600; margin-bottom: 20px;
+  }
+  .step-indicator::before { content:''; width:20px; height:1px; background: var(--gold-deep); }
+
+  .step-card h4 {
+    font-family: 'Pinyon Script', cursive; font-size: 1.9rem; font-weight: 400;
+    color: var(--off-white); margin-bottom: 12px; letter-spacing: 0.5px;
+  }
+  .step-card p { font-size: 0.88rem; color: rgba(255,255,255,0.4); line-height: 1.75; font-weight: 300; }
+
+  /* CITIES */
+  .cities-section { padding: 100px 6%; max-width: 1300px; margin: 0 auto; }
+  .cities-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 50px; }
+  .city-chip {
+    background: transparent; border: 1px solid var(--border);
+    padding: 10px 22px; font-size: 0.85rem; color: rgba(255,255,255,0.45);
+    transition: all 0.2s; cursor: pointer; letter-spacing: 0.3px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .city-chip:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(201,168,76,0.06); }
+
+  /* FAQ */
+  .faq-section {
+    padding: 110px 6%; background: var(--black-2);
+    border-top: 1px solid var(--border);
+  }
+  .faq-inner { max-width: 820px; margin: 0 auto; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-question {
+    width: 100%; background: none; border: none; color: var(--off-white);
+    font-family: 'Raleway', sans-serif; font-size: 0.98rem; font-weight: 400;
+    text-align: left; padding: 28px 0; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    transition: color 0.2s; letter-spacing: 0.2px;
+  }
+  .faq-question:hover { color: var(--gold); }
+  .faq-icon {
+    width: 28px; height: 28px; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0; color: var(--gold);
+    transition: transform 0.3s, background 0.2s;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: rgba(201,168,76,0.1); }
+  .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+  .faq-item.open .faq-answer { max-height: 200px; }
+  .faq-answer p { padding-bottom: 28px; font-size: 0.9rem; color: rgba(255,255,255,0.4); line-height: 1.8; font-weight: 300; }
+
+  /* CTA */
+  .cta-section { padding: 140px 6%; text-align: center; position: relative; overflow: hidden; }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(201,168,76,0.015) 40px, rgba(201,168,76,0.015) 41px);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.5rem, 7vw, 7.5rem); font-weight: 400;
+    letter-spacing: 2px; line-height: 1.15; margin-bottom: 24px; position: relative;
+  }
+  .cta-section h2 strong {  color: var(--gold); }
+  .cta-section p { color: rgba(255,255,255,0.4); font-size: 1.05rem; margin-bottom: 50px; position: relative; font-weight: 300; }
+  .cta-section .btn-gold { position: relative; font-size: 0.95rem; padding: 18px 60px; }
+  .cta-bottom {
+    margin-top: 36px; display: flex; align-items: center; justify-content: center;
+    gap: 10px; font-size: 0.8rem; color: rgba(255,255,255,0.25); letter-spacing: 1px; position: relative;
+  }
+  .gold-dot { color: var(--gold); font-size: 10px; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); background: var(--black); padding: 70px 6% 36px; }
+  .footer-top {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 48px;
+    max-width: 1300px; margin: 0 auto 60px;
+  }
+  .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.28); margin-top: 14px; max-width: 260px; line-height: 1.7; font-weight: 300; }
+  .footer-col h5 { font-size: 0.68rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(201,168,76,0.5); font-weight: 600; margin-bottom: 20px; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 12px; }
+  .footer-col a { color: rgba(255,255,255,0.35); text-decoration: none; font-size: 0.88rem; font-weight: 300; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid var(--border); padding-top: 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 14px; max-width: 1300px; margin: 0 auto;
+    font-size: 0.78rem; color: rgba(255,255,255,0.2); letter-spacing: 0.5px;
+  }
+  .footer-gold-line { display: flex; align-items: center; gap: 8px; color: var(--gold-deep); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+  .fade-in { opacity:0; transform:translateY(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .fade-in.visible { opacity:1; transform:translateY(0); }
+
+  /* RESPONSIVE */
+  @media(max-width:900px) {
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .stat-item { border-right:none; border-bottom: 1px solid var(--border); }
+    .stat-item:last-child { border-bottom: none; }
+  }
+  @media(max-width:640px) {
+    .nav-links { display:none; }
+    .features-grid { grid-template-columns: 1fr; }
+    .hero h1 { letter-spacing:-1px; }
+    .ornament { display:none; }
+    .cursor,.cursor-ring { display:none; }
+    body { cursor:auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    <div class="logo-mark">✦</div>
+    Team<span>Up</span> India
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#" class="btn-nav">Sign Up Free</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="ornament orn-tl"></div>
+  <div class="ornament orn-tr"></div>
+  <div class="ornament orn-bl"></div>
+  <div class="ornament orn-br"></div>
+
+  <div class="hero-eyebrow">◆ India's #1 Startup Co-Founder Matching Platform ◆</div>
+
+  <h1>
+    Stop Building<br>
+    <strong>Alone.</strong><br>
+    Your Team is Here.
+  </h1>
+
+  <p class="hero-sub">Every great Indian startup started with the right team. We connect driven founders with skilled builders across India — fast, verified, and built for real results.</p>
+
+  <div class="hero-cta">
+    <a href="#" class="btn-gold">Find Your Co-Founder Now</a>
+    <a href="#how" class="btn-outline-gold">See How It Works</a>
+  </div>
+
+  <div class="social-proof">
+    <div class="avatars">
+      <div class="avatar av1">रा</div>
+      <div class="avatar av2">पी</div>
+      <div class="avatar av3">अ</div>
+      <div class="avatar av4">स</div>
+      <div class="avatar av5">म</div>
+    </div>
+    <div class="proof-text">
+      <strong>5,000+ founders & builders</strong> already growing on the platform 🇮🇳
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item fade-in"><div class="stat-number">5K+</div><div class="stat-label">Active Members</div></div>
+  <div class="stat-item fade-in"><div class="stat-number">800+</div><div class="stat-label">Startups Listed</div></div>
+  <div class="stat-item fade-in"><div class="stat-number">200+</div><div class="stat-label">Teams Formed</div></div>
+  <div class="stat-item fade-in"><div class="stat-number">30+</div><div class="stat-label">Cities Covered</div></div>
+  <div class="stat-item fade-in"><div class="stat-number">₹10Cr+</div><div class="stat-label">Funding Raised</div></div>
+</div>
+
+<!-- FEATURES -->
+<div class="section" id="features">
+  <div class="fade-in">
+    <div class="section-eyebrow">Why TeamUp India</div>
+    <div class="section-title">Built to get you<br><strong>results — fast</strong></div>
+    <div class="section-sub">No fluff. No fake profiles. Just a powerful platform designed to connect serious Indian founders with serious talent.</div>
+  </div>
+  <div class="features-grid fade-in">
+    <div class="feature-card"><div class="feature-icon">🤖</div><h3>AI Matching That Works</h3><p>Our system reads your skills, domain, and goals — then delivers the right matches. No random profiles. No wasted time. Just people who fit.</p></div>
+    <div class="feature-card"><div class="feature-icon">🇮🇳</div><h3>Made for India's Market</h3><p>We understand GST, DPIIT, Indian investor expectations, and regional startup ecosystems. This platform was built specifically for you — not copied from the West.</p></div>
+    <div class="feature-card"><div class="feature-icon">🔐</div><h3>Your Idea Stays Safe</h3><p>Every member is verified. You control what you share and with whom. NDA-protected introductions mean your idea is always yours — until you choose to share it.</p></div>
+    <div class="feature-card"><div class="feature-icon">💎</div><h3>100% Verified Members</h3><p>No fake accounts. No time-wasters. Every profile is verified through LinkedIn, GitHub, or portfolio proof — so every connection is worth making.</p></div>
+    <div class="feature-card"><div class="feature-icon">📊</div><h3>Full Founder Control</h3><p>Track applicants, review profiles, schedule calls, and manage your entire team search from one clean dashboard. You're always in charge.</p></div>
+    <div class="feature-card"><div class="feature-icon">🎯</div><h3>Search by Domain & Role</h3><p>Looking for a CTO in FinTech? A growth marketer in D2C? Filter by role, city, industry, and stage — and find exactly who you need, today.</p></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="how-inner">
+    <div class="fade-in" style="text-align:center;margin-bottom:60px;">
+      <div class="section-eyebrow" style="justify-content:center;">How It Works</div>
+      <div class="section-title">From sign-up to<br><strong>team formed — in days</strong></div>
+    </div>
+    <div style="display:flex;justify-content:center;margin-bottom:60px;">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'founder')">I'm Building a Startup</button>
+        <button class="tab-btn" onclick="switchTab(this,'joiner')">I Want to Join a Startup</button>
+      </div>
+    </div>
+    <div id="tab-founder" class="steps-grid">
+      <div class="step-card fade-in"><div class="step-num">01</div><div class="step-indicator">Step One</div><h4>Post Your Startup</h4><p>Tell us what you're building, what stage you're at, and exactly what kind of co-founder or team member you need. Takes less than 5 minutes.</p></div>
+      <div class="step-card fade-in"><div class="step-num">02</div><div class="step-indicator">Step Two</div><h4>Get Matched Instantly</h4><p>Our AI delivers ranked, vetted profiles within 24 hours — people who match your skills gap, domain, and startup stage. No digging required.</p></div>
+      <div class="step-card fade-in"><div class="step-num">03</div><div class="step-indicator">Step Three</div><h4>Build Your Team</h4><p>Review profiles, have structured intro calls, lock in equity terms, and start building — with the right people beside you from day one.</p></div>
+    </div>
+    <div id="tab-joiner" class="steps-grid" style="display:none;">
+      <div class="step-card fade-in"><div class="step-num">01</div><div class="step-indicator">Step One</div><h4>Build a Strong Profile</h4><p>Showcase what you can do — your skills, projects, experience, and the type of startup you want to join. Make founders want to pick you.</p></div>
+      <div class="step-card fade-in"><div class="step-num">02</div><div class="step-indicator">Step Two</div><h4>Find the Right Startup</h4><p>Browse real startups actively looking for your skills. Filter by city, stage, equity, and domain — see only what's relevant to you.</p></div>
+      <div class="step-card fade-in"><div class="step-num">03</div><div class="step-indicator">Step Three</div><h4>Apply & Get In</h4><p>Send a direct application to the founder, have an honest conversation about fit and equity, and join a startup you're genuinely excited to build.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CITIES -->
+<div class="cities-section fade-in">
+  <div class="section-eyebrow">Across India</div>
+  <div class="section-title">We cover every city<br><strong>where builders exist</strong></div>
+  <p style="color:rgba(255,255,255,0.3);font-size:0.9rem;margin-top:10px;font-weight:300;">Great talent doesn't only live in Bengaluru. We've got you covered everywhere.</p>
+  <div class="cities-row">
+    <div class="city-chip">✦ Bengaluru</div>
+    <div class="city-chip">✦ Mumbai</div>
+    <div class="city-chip">✦ Delhi NCR</div>
+    <div class="city-chip">✦ Chennai</div>
+    <div class="city-chip">✦ Hyderabad</div>
+    <div class="city-chip">✦ Pune</div>
+    <div class="city-chip">✦ Ahmedabad</div>
+    <div class="city-chip">✦ Kolkata</div>
+    <div class="city-chip">✦ Jaipur</div>
+    <div class="city-chip">✦ Chandigarh</div>
+    <div class="city-chip">✦ Nagpur</div>
+    <div class="city-chip">✦ Indore</div>
+    <div class="city-chip">✦ Kochi</div>
+    <div class="city-chip">✦ Surat</div>
+    <div class="city-chip">✦ + 16 more cities</div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="faq-inner fade-in">
+    <div style="text-align:center;margin-bottom:70px;">
+      <div class="section-eyebrow" style="justify-content:center;">FAQ</div>
+      <div class="section-title">Real answers to<br><strong>real questions.</strong></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">How fast will I actually find a match?<span class="faq-icon">+</span></button>
+      <div class="faq-answer"><p>Within 24 hours of posting, you'll receive your first set of AI-ranked matches. Most founders complete their team search within 2–3 weeks. We move fast because your time matters.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Why not just use LinkedIn or AngelList?<span class="faq-icon">+</span></button>
+      <div class="faq-answer"><p>LinkedIn is for employment — not equity partnerships. AngelList is built for the US market. TeamUp India is built specifically for Indian founders, Indian team structures, and the Indian startup journey. There's no better tool for what we do.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Will my startup idea get stolen?<span class="faq-icon">+</span></button>
+      <div class="faq-answer"><p>No. Every member is identity-verified before they can contact you. You decide exactly what to share and when. We support NDA-first introductions, and your full idea is never visible publicly — only to people you approve.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">What if I don't have an idea yet?<span class="faq-icon">+</span></button>
+      <div class="faq-answer"><p>That's fine — join as a builder. Browse active startups looking for your exact skill set, apply to the ones that excite you, and become a co-founder from the ground up. Many of our best teams started this way.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">Is it really free?<span class="faq-icon">+</span></button>
+      <div class="faq-answer"><p>Yes — creating a profile, browsing, and getting matched is 100% free. We offer a premium plan for founders who want to move faster: priority placement, unlimited intros, and direct onboarding support. No hidden charges.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">What industries and roles can I find here?<span class="faq-icon">+</span></button>
+      <div class="faq-answer"><p>Every major sector — FinTech, AgriTech, HealthTech, EdTech, SaaS, D2C, DeepTech, CleanTech, Gaming, and more. Every key role — CTO, CMO, Product Head, Full Stack Developer, Designer, Business Head. If you need it, it's here.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <div class="fade-in">
+    <h2>The right team<br>changes <strong>everything.</strong></h2>
+    <p>Stop waiting. The founder or builder you need is already on TeamUp India. Go find them.</p>
+    <a href="#" class="btn-gold">Join Free — Start Today</a>
+    <div class="cta-bottom">
+      <span class="gold-dot">◆</span>
+      Free to join · No credit card needed · 5,000+ Indian builders waiting
+      <span class="gold-dot">◆</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="text-decoration:none;">
+        <div class="logo-mark">✦</div>
+        <span style="font-family:'Great Vibes',cursive;font-weight:400;font-size:1.9rem;letter-spacing:1px;">Team<span style="color:var(--gold)">Up</span> India</span>
+      </a>
+      <p>India's most trusted startup co-founder platform. Real founders. Real builders. Real results — across every city in Bharat.</p>
+    </div>
+    <div class="footer-col"><h5>Platform</h5><ul><li><a href="#">Find a Co-Founder</a></li><li><a href="#">Join a Startup</a></li><li><a href="#">Post Your Idea</a></li><li><a href="#">Browse Profiles</a></li></ul></div>
+    <div class="footer-col"><h5>Company</h5><ul><li><a href="#">About Us</a></li><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul></div>
+    <div class="footer-col"><h5>Legal</h5><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Cookie Policy</a></li><li><a href="#">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2025 TeamUp India. All rights reserved.</div>
+    <div class="footer-gold-line">✦ Registered in India · DPIIT Recognized Startup ✦</div>
+  </div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => {
+    mx=e.clientX; my=e.clientY;
+    cursor.style.left=mx+'px'; cursor.style.top=my+'px';
+  });
+  function animateRing() {
+    rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+    ring.style.left=rx+'px'; ring.style.top=ry+'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+  document.querySelectorAll('a,button,.city-chip,.feature-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ cursor.style.width='20px'; cursor.style.height='20px'; ring.style.width='50px'; ring.style.height='50px'; });
+    el.addEventListener('mouseleave',()=>{ cursor.style.width='12px'; cursor.style.height='12px'; ring.style.width='36px'; ring.style.height='36px'; });
+  });
+
+  // SCROLL ANIMATIONS
+  const obs = new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.08});
+  document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+  // FAQ
+  function toggleFaq(btn) {
+    const item=btn.parentElement, open=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el=>el.classList.remove('open'));
+    if(!open) item.classList.add('open');
+  }
+
+  // TABS
+  function switchTab(btn,tab) {
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-founder').style.display=tab==='founder'?'grid':'none';
+    document.getElementById('tab-joiner').style.display=tab==='joiner'?'grid':'none';
+  }
+
+  // NAV SCROLL
+  window.addEventListener('scroll',()=>{
+    document.getElementById('navbar').style.background=window.scrollY>50?'rgba(8,8,8,0.97)':'rgba(8,8,8,0.88)';
+  });
+</script>
+</body>
+</html>
